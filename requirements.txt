@@ -1,0 +1,9 @@
+langchain-text-splitters
+llama-index
+llama-index-embeddings-huggingface
+llama-index-vector-stores-qdrant
+qdrant-client
+sentence-transformers
+tqdm
+transformers
+pytest
