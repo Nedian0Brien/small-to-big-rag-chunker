@@ -22,6 +22,9 @@ dependencies = [
 [project.optional-dependencies]
 test = ["pytest"]
 
+[project.scripts]
+small-to-big-rag-ingest = "small_to_big_rag_chunker.v2.cli:main"
+
 [tool.setuptools]
 packages = ["small_to_big_rag_chunker", "small_to_big_rag_chunker.v2"]
 

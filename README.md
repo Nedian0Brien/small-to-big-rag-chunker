@@ -18,7 +18,10 @@ Small-to-Big 청킹, Context Stitching, Multi-Granularity Indexing, Result Colla
 ```text
 small_to_big_rag_chunker/v2/
 ├── README.md
+├── cli.py
 ├── ingestion.py
+├── storage.py
+├── types.py
 └── retrieval.py
 json2vdb.py
 backup/
@@ -39,6 +42,8 @@ pip install -r requirements.txt
 ```bash
 python -m py_compile \
   small_to_big_rag_chunker/v2/ingestion.py \
+  small_to_big_rag_chunker/v2/storage.py \
+  small_to_big_rag_chunker/v2/cli.py \
   small_to_big_rag_chunker/v2/retrieval.py \
   json2vdb.py
 pytest tests/test_public_api.py -q
