@@ -17,7 +17,7 @@ import warnings
 import mimetypes
 from pathlib import Path
 from typing import List, Dict, Any, Sequence
-from dataclasses import dataclass
+from .types import DocumentTask, HierarchicalRecursiveProcessorConfig
 
 from bs4 import BeautifulSoup
 from tqdm import tqdm
@@ -50,14 +50,6 @@ from qdrant_client.models import VectorParams, Distance
 # [설정 및 데이터 구조]
 # -----------------------------------------------------------------------------
 
-@dataclass
-class DocumentTask:
-    """처리할 각 문서 작업의 설정을 담는 데이터 클래스입니다."""
-    input_dir: str       # 문서가 위치한 디렉토리 경로
-    category: str        # 문서 카테고리 (메타데이터로 저장됨)
-    collection_name: str # Qdrant 컬렉션 이름
-    file_type: str       # 프론트엔드에서 출처로 보여줄 파일 타입 (예: "text/markdown", "application/pdf")
-
 # [사용자 설정] 처리할 작업 목록 정의
 PROCESSING_TASKS = [
     DocumentTask(
@@ -67,39 +59,6 @@ PROCESSING_TASKS = [
         file_type="text/markdown"  # 마크다운 파일
     ),
 ]
-
-class HierarchicalRecursiveProcessorConfig:
-    """
-    파이프라인 전체 동작을 제어하는 설정 클래스입니다.
-    """
-    OUTPUT_DIR = "/home/coder/project/data_job/output"
-    
-    # Qdrant 설정
-    QDRANT_HOST = "localhost" 
-    QDRANT_PORT = 6333
-    RECREATE_COLLECTION = True  # True일 경우 기존 컬렉션을 삭제하고 새로 생성
-    QDRANT_BATCH_SIZE = 64      # VectorStoreIndex 업로드 배치 크기
-    
-    # 임베딩 모델
-    EMBEDDING_MODEL_NAME = "jhgan/ko-sbert-nli"
-    
-    # [청킹 전략 설정]
-    # PARENT_CHUNK_SIZES: 부모 노드의 크기 계층. 
-    PARENT_CHUNK_SIZES = [2048]
-    
-    # LEAF_CHUNK_SIZE: 실제 검색 대상이 될 가장 작은 단위의 자식 노드 크기.
-    LEAF_CHUNK_SIZE = 512
-    
-    CHUNK_OVERLAP = 50 
-    
-    # 텍스트 분할 시 우선순위를 두는 구분자 목록
-    SEPARATORS = ["\n# ","\n## ","\n### ","\n#### ", "\n\n", "\n", ". ", " ", ""]
-    
-    # 테스트 모드 (True일 경우 DB 적재 건너뜀)
-    TEST_MODE = False
-    
-    # 최소 청크 크기 (병합 기준)
-    MIN_ABS_CHUNK_SIZE = 100 
 
 # -----------------------------------------------------------------------------
 # [파서 클래스: 기존 로직 유지]

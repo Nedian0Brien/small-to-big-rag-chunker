@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "small-to-big-rag-chunker"
+version = "0.1.0"
+description = "Small-to-Big RAG chunking and retrieval utilities."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "langchain-text-splitters",
+  "llama-index",
+  "llama-index-embeddings-huggingface",
+  "llama-index-vector-stores-qdrant",
+  "qdrant-client",
+  "sentence-transformers",
+  "tqdm",
+  "transformers",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["small_to_big_rag_chunker", "small_to_big_rag_chunker.v2"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

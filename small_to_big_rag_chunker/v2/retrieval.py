@@ -18,6 +18,7 @@ from llama_index.core.retrievers import BaseRetriever
 
 from qdrant_client import QdrantClient
 from qdrant_client.models import PointStruct
+from .types import RetrieveParams
 
 logger = logging.getLogger(__name__)
 
@@ -36,12 +37,6 @@ class RagDomains:
     HR = "HR"
     FINANCE = "FINANCE"
     INTEGERITY = "INTEGERITY"
-
-class RetrieveParams:
-    """검색 파라미터 DTO"""
-    def __init__(self, query: str, domain: str):
-        self.query = query
-        self.domain = domain
 
 class IDBHandler:
     """DB 핸들러 인터페이스"""

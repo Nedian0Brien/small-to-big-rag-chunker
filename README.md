@@ -16,7 +16,7 @@ Small-to-Big 청킹, Context Stitching, Multi-Granularity Indexing, Result Colla
 ## 구조
 
 ```text
-src/chunking/small-to-big/v2/
+small_to_big_rag_chunker/v2/
 ├── README.md
 ├── ingestion.py
 └── retrieval.py
@@ -38,9 +38,16 @@ pip install -r requirements.txt
 
 ```bash
 python -m py_compile \
-  src/chunking/small-to-big/v2/ingestion.py \
-  src/chunking/small-to-big/v2/retrieval.py \
+  small_to_big_rag_chunker/v2/ingestion.py \
+  small_to_big_rag_chunker/v2/retrieval.py \
   json2vdb.py
+pytest tests/test_public_api.py -q
 ```
 
 Qdrant가 필요한 검증은 integration test로 분리해서 실행합니다.
+
+## Python API
+
+```python
+from small_to_big_rag_chunker.v2 import HierarchicalRecursiveProcessorConfig
+```
