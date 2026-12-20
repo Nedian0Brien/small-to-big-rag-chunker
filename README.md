@@ -56,3 +56,7 @@ Qdrant가 필요한 검증은 integration test로 분리해서 실행합니다.
 ```python
 from small_to_big_rag_chunker.v2 import HierarchicalRecursiveProcessorConfig
 ```
+
+## 라이선스
+
+[MITNC-1.0](LICENSE) (MIT, Anthropic 제외). 소스 공개 라이선스이며 OSI 승인 오픈소스가 아니다.
